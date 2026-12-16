@@ -1,0 +1,7 @@
+# RISK REGISTER (PHASE C UPDATED)
+- **R1 (Critical — Mitigated):** Sensitive data egress to cloud models/GPUs -> Mitigated by `PrivacyPolicyEngine` (HMAC single-use `EgressConsent`, PII floor upgrading `GENERAL` -> `PRIVATE_USER`, TC Kimlik/IBAN/secret redaction, `LOCAL` mode block on all adapters).
+- **R2 (Critical — Mitigated):** Unbounded cloud API/GPU spend & race conditions -> Mitigated by `BudgetManager` `BEGIN IMMEDIATE` `reserve_budget`/`settle_reservation` + `NaN`/negative/unknown-cost fail-closed rejection.
+- **R3 (High — Mitigated):** Multi-agent file edit conflicts & privilege escalation -> Mitigated by `DurableTaskEngine` canonical `realpath` locks with TTL, `AgentRegistry` HMAC caller tokens, `task:assign` enforcement, and `PermissionManager` path checks.
+- **R4 (High — Mitigated):** Prompt injection / Memory poisoning -> Mitigated by `UntrustedContent` (`DATA_ONLY_NEVER_EXECUTE`), 8-layer SQLite quarantine + tombstones, project isolation, and skill trust ceiling (`TOOL_OUTPUT`).
+- **R5 (Medium — Mitigated):** Emergency Stop bypass or restart loss -> Mitigated by persistent `EmergencyStopController` state, revoker callbacks, forbidden agent reset checks, and `423 LOCKED` UI enforcement.
+- **R6 (Medium — Open External):** Windows-only coupling (`windows_appcontainer.py`, `windows_job.py`) -> `MacOSPlatformAdapter` remains `NOT_TESTED_ON_MACOS` until macOS hardware is available.

@@ -1,0 +1,2 @@
+# DEPENDENCY MAP
+`ui/` -> `/api/v1/*` (`reyai_ui_server.py`) -> Application Services (`skill_manager.py`, `learning_system.py`, `task_planner.py`, `project_memory.py`) -> `ModelGateway` (`model_router.py`, `llm_interface.py`) & `Execution` (`PlatformAdapter`, `CloudComputeManager`, `MCP`) -> `Security` (`permissions.py`, `approval_gate.py`, `data_governance.py`, `emergency_stop.py`) & `Observability` (`observability.py`).

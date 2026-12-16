@@ -1,0 +1,5 @@
+# RECOVERY AND RESUME (PHASE C)
+- `DurableTaskEngine` persists tasks in SQLite (`WAL` mode, schema v2) and recovers `RUNNING`/`VALIDATING` tasks to `WAITING` on restart via `recover_interrupted_tasks()`, releasing stale file locks and setting `requires_reverification=1`.
+- Resuming an interrupted task via `resume_task()` fails closed unless both `permissions_verified=True` and `approval_valid=True` are freshly confirmed (expired approvals are never reused).
+- `EmergencyStopController` persists `kill_switch_active` and `read_only_mode` to `state/emergency_stop.json` (fail-closed to `kill_switch_active=True` on corrupt state) and invokes registered revokers across `ApprovalGate`, `ValidationGate`, `PrivacyPolicyEngine`, `CloudComputeManager`, `DurableTaskEngine`, and `MobileControlManager`.
+- `CloudComputeManager` persists jobs to `state/cloud_compute.sqlite` and surfaces unfinished jobs via `detect_orphaned_resources()` / `reconcile_orphans(confirm_user=True)` without unauthorized paid teardown/provisioning.

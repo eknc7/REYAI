@@ -1,0 +1,5 @@
+# TEST STRATEGY (PHASE C)
+- **Unit & Integration:** `m:\LocalAI\.venv\Scripts\python.exe -m pytest -q` (must maintain `0` failures; never count skipped tests as passed).
+- **Mock vs Live:** Mock tests validate provider contracts (`MOCK_VERIFIED`); live local LM Studio probe (`http://127.0.0.1:1234/v1/models`) honestly reports `NOT_AVAILABLE` when server is off; live cloud tests remain `NOT_CONFIGURED` / `BLOCKED_USER_APPROVAL`.
+- **Phase C Security & Concurrency Matrix:** Covers all 10 egress attack scenarios, `BudgetManager` multi-threaded race & `NaN`/unknown-cost guards, `DurableTaskEngine` `VALIDATING` crash recovery & canonical lock TTL, `AgentRegistry` spoofed/cyclic delegation, `EmergencyStopController` restart persistence & forbidden agent reset, MCP JSON-RPC 2.0 & `resources/read`, 8-layer memory tombstones/isolation/skill ceiling, and real HTTP UI wiring + CSRF + `/mobile` 301 redirect.
+- **Static AST Gate:** `production_gate.audit_static_production_invariants()` must return `(True, ())`.

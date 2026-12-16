@@ -1,0 +1,12 @@
+{
+  "name": "REYAI — Kişisel Yapay Zekâ İşletim Sistemi",
+  "short_name": "REYAI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#0C0D0F",
+  "icons": [
+    { "src": "./assets/brand/app_icon_obsidian_mor.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./assets/brand/icon-maskable.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

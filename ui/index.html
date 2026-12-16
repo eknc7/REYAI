@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C0D0F">
+  <title>REYAI — Kişisel Belge ve Kural Asistanı</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg">
+  <link rel="stylesheet" href="./design_system/tokens.css">
+  <link rel="stylesheet" href="./design_system/components.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="accent-mor" data-accent="mor">
+  <section class="splash-overlay" id="splash-overlay" aria-label="REYAI Açılış Ekranı" hidden>
+    <div class="splash-inner">
+      <div class="splash-blossom" id="splash-blossom"></div>
+      <div class="splash-mark" id="splash-mark"></div>
+      <div class="splash-wordmark" id="splash-wordmark"></div>
+      <p class="splash-sub">Kişisel Belge ve Kural Asistanı · Bilgisayarınızda Yerel ve Gizli</p>
+      <button type="button" class="btn btn-sm btn-pill" id="btn-skip-splash">Başla</button>
+    </div>
+  </section>
+
+  <div class="desktop-frame" id="desktop-frame">
+    <aside class="sidebar" aria-label="Ana Menü">
+      <div class="sb-top">
+        <div class="sb-brand" id="sb-brand"></div>
+      </div>
+      <nav class="sb-nav" id="sb-nav"></nav>
+      <section class="sb-history" id="sb-history" aria-label="Sohbet Geçmişi"></section>
+      <div class="sb-foot">
+        <div class="chip chip-botanical" id="sb-live-chip"><span class="live-dot"></span>Yalnızca Yerel</div>
+        <div class="sb-hint muted">Kısayollar: <kbd>1–4</kbd> · <kbd>Ctrl+K</kbd></div>
+      </div>
+    </aside>
+
+    <div class="main-col" id="chat-view">
+      <header class="top-utility">
+        <button type="button" class="btn btn-sm mobile-nav-btn" id="btn-mobile-nav" aria-label="Menüyü aç/kapat">Menü</button>
+        <div class="util-actions">
+          <button
+            type="button"
+            class="chip chip-clickable"
+            id="top-model-pill"
+            title="Modeller / Sistem Tarama penceresini aç"
+          >Yerel Motor Bekliyor</button>
+          <button
+            type="button"
+            class="btn btn-sm btn-vram-release"
+            id="btn-top-vram-release"
+            title="Gömülü llama-server motorunu durdurup GPU VRAM'i hemen boşalt"
+            hidden
+          >VRAM Boşalt</button>
+          <button
+            type="button"
+            class="btn btn-sm btn-theme-icon"
+            id="btn-theme-toggle"
+            aria-label="Tema değiştir (Açık/Koyu)"
+            title="Tema değiştir (Açık/Koyu)"
+          >Koyu</button>
+          <button
+            type="button"
+            class="btn btn-sm btn-telemetry-toggle"
+            id="btn-telemetry-toggle"
+            aria-expanded="false"
+            aria-controls="live-telemetry-strip"
+            title="Canlı donanım telemetri şeridini aç/kapat"
+          >⚡ Sistem</button>
+        </div>
+      </header>
+
+      <div class="live-telemetry-strip" id="live-telemetry-strip" role="status" aria-live="off" hidden></div>
+
+      <main class="workspace-scroll" id="screen-mount" tabindex="-1"></main>
+
+      <div class="chat-drop-overlay" id="chat-drop-overlay" role="status" aria-live="polite" hidden>
+        <div class="chat-drop-overlay-card">
+          <div class="chat-drop-overlay-icon" id="chat-drop-overlay-icon" aria-hidden="true"></div>
+          <div class="chat-drop-overlay-title">Dosyaları veya Görselleri Buraya Bırakın (PDF, DOCX, XLSX, TXT, CSV, Kod, PNG/JPG)</div>
+          <div class="chat-drop-overlay-sub">Görseller Vision ile analiz edilir; belgeler ve kaynak kodlar yerel RAG + OCR ile otomatik indekslenir.</div>
+        </div>
+      </div>
+
+      <div class="floating-dock" id="floating-dock">
+        <div class="dock-stack">
+          <div class="slash-cmd-popover" id="slash-cmd-popover" role="listbox" aria-label="Slash Komutları" hidden></div>
+          <div class="mode-popover" id="mode-popover" role="menu" aria-label="Sohbet Modu Seçici" hidden></div>
+          <div class="dock-quote-chip" id="dock-quote-chip" role="status" aria-label="Alıntılanan metin" hidden></div>
+          <div class="dock-attachment-strip dock-image-strip" id="dock-attachment-strip" role="list" aria-label="Ekli dosya ve görseller" hidden></div>
+          <div class="dock-context-corner" id="dock-context-indicator" title="Aktif sohbet bağlam doluluğu">
+            <span class="dock-context-label" id="dock-context-text">Bağlam: 0.0K / 8K</span>
+            <progress class="dock-context-meter" id="dock-context-meter" max="100" value="0" aria-label="Bağlam doluluk oranı"></progress>
+            <button
+              type="button"
+              class="btn-compact-ctx"
+              id="btn-compact-context"
+              title="Eski mesajları özetleyerek bağlamı sıkıştır"
+              hidden
+            >Sıkıştır</button>
+          </div>
+          <div class="dock-inner" id="dock-inner" data-active-mode="general">
+            <span class="dock-emblem" id="dock-emblem"></span>
+            <button
+              type="button"
+              class="dock-mode-pill"
+              id="dock-mode-pill"
+              data-mode-kind="general"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="mode-popover"
+            >Genel Sohbet</button>
+            <button
+              type="button"
+              class="dock-reasoning-pill"
+              id="dock-reasoning-pill"
+              data-effort="none"
+              aria-label="Düşünme seviyesini değiştir"
+            >Düşünme: Kapalı</button>
+            <input
+              id="dock-image-input"
+              class="dropzone-input"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif,.pdf,.docx,.xlsx,.txt,.md,.csv,.json,.py,.js,.ts,.yaml,.yml,.sql,.html,.css,.log"
+              multiple
+            >
+            <button
+              type="button"
+              class="btn-icon-dock"
+              id="btn-dock-attach-image"
+              aria-label="Dosya / Görsel Ekle (+)"
+              title="Dosya veya görsel ekle (PDF, DOCX, XLSX, TXT, CSV, Kod, PNG/JPG) · Sürükle-bırak veya Ctrl+V destekli"
+            >+ Dosya / Görsel</button>
+            <button
+              type="button"
+              class="btn-icon-dock btn-icon-snip"
+              id="btn-dock-screen-snip"
+              aria-label="Ekran Kırp ve Sor (Ctrl+Shift+S)"
+              title="Ekran Kırp & Sor (Ctrl+Shift+S)"
+            ></button>
+            <input id="dock-input" class="dock-input" type="text" aria-label="Sohbet mesajı" placeholder="Genel bir soru sorun veya sohbet edin...">
+            <button type="button" class="btn btn-primary btn-sm btn-pill" id="btn-dock-send">Gönder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" class="btn btn-sm" id="btn-modal-close" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <dialog class="cmd-palette-dialog" id="cmd-palette-dialog" closedby="any" aria-label="Hızlı Komut Paleti">
+    <div class="cmd-palette-head">
+      <span class="cmd-palette-search-glyph" aria-hidden="true">⌘</span>
+      <label for="cmd-palette-input" class="visually-hidden">Komut veya eski sohbet ara</label>
+      <input
+        id="cmd-palette-input"
+        class="cmd-palette-input"
+        type="search"
+        placeholder="Komut Paleti — Komut yazın veya eski sohbet arayın..."
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cmd-palette-list"
+        aria-autocomplete="list"
+        autofocus
+      >
+      <kbd class="cmd-palette-esc">Esc</kbd>
+    </div>
+    <div class="cmd-palette-list" id="cmd-palette-list" role="listbox" aria-label="Hızlı Komutlar"></div>
+    <div class="cmd-palette-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> Gezin · <kbd>Enter</kbd> Seç · <kbd>Esc</kbd> Kapat</span>
+      <span id="cmd-palette-mode-hint">Komut Paleti</span>
+    </div>
+  </dialog>
+
+  <button type="button" class="selection-ask-btn" id="selection-ask-btn" aria-label="Seçilen metin hakkında soru sor" hidden>💬 Soru Sor</button>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

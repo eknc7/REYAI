@@ -1,0 +1,65 @@
+# Python / pytest caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets, credentials, vaults & private keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.vault.json
+*secret*
+*token*
+!ui/design_system/tokens.css
+*credentials*
+
+# Large model weights & partial downloads
+*.gguf
+*.gguf.part
+*.part
+*.bin
+*.safetensors
+
+# Runtime logs, backups & local databases (personal operational history)
+logs/
+backups/
+*.sqlite
+*.sqlite*
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.db
+*.jsonl
+
+# Local runtime state (preserve empty directory via .gitkeep and *.example.json templates)
+state/*
+state/*.sqlite*
+state/*.json
+!state/.gitkeep
+!state/*.example.json
+
+# Embedded llama-server binaries & DLLs (downloaded automatically by install.bat; preserve .gitkeep)
+bin/*
+!bin/.gitkeep
+
+# Local machine configuration (use config.example.json as template)
+config.json
+
+# Internal planning documents, audit reports & agent metadata
+.agents/
+reports/
+*_PLAN.md
+PRODUCTION_GATE_*.md
+

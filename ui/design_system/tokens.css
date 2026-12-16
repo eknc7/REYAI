@@ -1,0 +1,205 @@
+/* REYAI Unified Design System Tokens — Modern Desktop UI Design Language
+ * Zero external fonts, strict CSP external CSS only.
+ * Accents: Mor Reyhan (default), Safir Mavi (blue), Grafit (graphite).
+ */
+:root {
+  /* Light Mode — Calm Desktop Canvas & Hairline Borders */
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #ECEEF2;
+  --surface-chrome: rgba(245, 245, 247, 0.78);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --surface-hero: #1D1D1F;
+  --surface-hero-fg: #FFFFFF;
+  --seg-track: rgba(118, 118, 128, 0.12);
+  --seg-thumb: #FFFFFF;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --text: #1D1D1F;
+  --text-secondary: #424245;
+  --muted: #6E6E73;
+
+  /* Default Refined Accent: Mor Reyhan (Subtle Purple-Indigo) */
+  --accent: #5856D6;
+  --accent-hover: #6E56CF;
+  --accent-soft: rgba(88, 86, 214, 0.11);
+  --accent-border: rgba(88, 86, 214, 0.28);
+  --accent-fg: #4846B5;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(110, 86, 207, 0.34);
+
+  /* Semantic Status & Legacy Botanical Token Harmony */
+  --botanical: var(--accent);
+  --botanical-soft: var(--accent-soft);
+  --botanical-fg: var(--accent-fg);
+  --leaf-accent: var(--accent);
+  --ok-dot: #34C759;
+
+  /* Semantic Warnings (Measured Amber / Red) */
+  --warn-bg: rgba(255, 149, 0, 0.12);
+  --warn-fg: #9A5500;
+  --warn-border: rgba(255, 149, 0, 0.30);
+  --danger-bg: rgba(255, 59, 48, 0.11);
+  --danger-fg: #C42B23;
+  --danger-border: rgba(255, 59, 48, 0.28);
+
+  /* Native System Typography (Zero External Fonts) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Spacing Scale (4px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Modern Desktop Radius System */
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-composer: 20px;
+  --r-pill: 999px;
+
+  /* Soft Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.11), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+
+  /* Smooth Easing */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+}
+
+/* Dark Mode — Deep Graphite Canvas */
+body.theme-dark {
+  --bg: #141416;
+  --surface: #1C1C1E;
+  --surface-2: #242426;
+  --surface-chrome: rgba(28, 28, 30, 0.76);
+  --surface-glass: rgba(28, 28, 30, 0.80);
+  --surface-glass-strong: rgba(32, 32, 35, 0.88);
+  --surface-hero: #F5F5F7;
+  --surface-hero-fg: #141416;
+  --seg-track: rgba(255, 255, 255, 0.08);
+  --seg-thumb: #323236;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #F5F5F7;
+  --text-secondary: #D1D1D6;
+  --muted: #8E8E93;
+
+  --accent: #7A6FF0;
+  --accent-hover: #8E84F7;
+  --accent-soft: rgba(122, 111, 240, 0.18);
+  --accent-border: rgba(122, 111, 240, 0.36);
+  --accent-fg: #C7C2FF;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(122, 111, 240, 0.42);
+  --ok-dot: #30D158;
+
+  --warn-bg: rgba(255, 159, 10, 0.15);
+  --warn-fg: #FFB340;
+  --warn-border: rgba(255, 159, 10, 0.34);
+  --danger-bg: rgba(255, 69, 58, 0.16);
+  --danger-fg: #FF6961;
+  --danger-border: rgba(255, 69, 58, 0.34);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40);
+  --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.56), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --shadow-seg: 0 1px 4px rgba(0, 0, 0, 0.36);
+}
+
+/* =========================================================================
+ * Accent Presets (data-accent + localStorage): Mor Reyhan | Safir Mavi | Grafit
+ * ========================================================================= */
+:root[data-accent="mor"],
+body[data-accent="mor"],
+body.accent-mor {
+  --accent: #5856D6;
+  --accent-hover: #6E56CF;
+  --accent-soft: rgba(88, 86, 214, 0.11);
+  --accent-border: rgba(88, 86, 214, 0.28);
+  --accent-fg: #4846B5;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(110, 86, 207, 0.34);
+}
+body.theme-dark[data-accent="mor"],
+body.theme-dark.accent-mor {
+  --accent: #7A6FF0;
+  --accent-hover: #8E84F7;
+  --accent-soft: rgba(122, 111, 240, 0.18);
+  --accent-border: rgba(122, 111, 240, 0.36);
+  --accent-fg: #C7C2FF;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(122, 111, 240, 0.42);
+}
+
+:root[data-accent="blue"],
+body[data-accent="blue"],
+body.accent-blue {
+  --accent: #007AFF;
+  --accent-hover: #0066D6;
+  --accent-soft: rgba(0, 122, 255, 0.11);
+  --accent-border: rgba(0, 122, 255, 0.28);
+  --accent-fg: #005FCC;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(0, 122, 255, 0.34);
+}
+body.theme-dark[data-accent="blue"],
+body.theme-dark.accent-blue {
+  --accent: #0A84FF;
+  --accent-hover: #3399FF;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-border: rgba(10, 132, 255, 0.36);
+  --accent-fg: #70B8FF;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(10, 132, 255, 0.42);
+}
+
+:root[data-accent="graphite"],
+body[data-accent="graphite"],
+body.accent-graphite,
+body.accent-mono {
+  --accent: #5E5E63;
+  --accent-hover: #48484D;
+  --accent-soft: rgba(94, 94, 99, 0.11);
+  --accent-border: rgba(94, 94, 99, 0.26);
+  --accent-fg: #3A3A3E;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: rgba(94, 94, 99, 0.30);
+}
+body.theme-dark[data-accent="graphite"],
+body.theme-dark.accent-graphite,
+body.theme-dark.accent-mono {
+  --accent: #8E8E93;
+  --accent-hover: #A1A1A6;
+  --accent-soft: rgba(142, 142, 147, 0.18);
+  --accent-border: rgba(142, 142, 147, 0.34);
+  --accent-fg: #D1D1D6;
+  --accent-contrast: #141416;
+  --focus-ring: rgba(142, 142, 147, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

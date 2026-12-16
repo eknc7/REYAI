@@ -1,0 +1,12 @@
+# REYAI — Local-First AI Assistant Core Python Dependencies
+# Python 3.10+ (Windows 10 / 11 recommended)
+
+psutil>=6.0.0
+numpy>=1.26.0
+pymupdf>=1.24.0
+onnxruntime>=1.19.0
+fastembed>=0.4.0
+rapidocr-onnxruntime>=1.2.0
+Pillow>=10.4.0
+pystray>=0.19.5
+pytest>=8.0.0
