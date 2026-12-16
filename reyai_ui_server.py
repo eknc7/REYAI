@@ -118,6 +118,7 @@ from server.constants import (
     _probe_tcp_localhost,
     _split_str_list,
     default_home_layout,
+    read_app_version,
     validate_home_layout_payload,
 )
 from server.http_server import ReyaiHTTPServer, ReyaiRequestHandler
@@ -449,6 +450,7 @@ class ReyaiUIBackend(ChatBackendMixin, ModelsBackendMixin, KnowledgeBackendMixin
         return {
             "timestamp": utc_now_iso(),
             "brand": "REYAI",
+            "app_version": read_app_version(self.repo_root),
             "skills_summary": {
                 "total": len(skills_all),
                 "active": len(active_skills),

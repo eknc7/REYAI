@@ -2,11 +2,27 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import re
 import socket
 from typing import Any
 
 from data_governance import assert_no_forbidden_secrets
+
+APP_VERSION_FALLBACK = "2.0.0"
+
+
+def read_app_version(repo_root: Path | None = None) -> str:
+    """Read canonical REYAI semantic version from `VERSION` file (fail-safe fallback)."""
+    root = Path(repo_root).resolve() if repo_root else Path(__file__).resolve().parent.parent
+    ver_file = root / "VERSION"
+    try:
+        raw = ver_file.read_text(encoding="utf-8").strip()
+        if raw and re.match(r"^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9._-]+)?$", raw):
+            return raw
+    except OSError:
+        pass
+    return APP_VERSION_FALLBACK
 
 ALLOWED_BIND_HOSTS = frozenset({"127.0.0.1", "localhost"})
 MAX_REQUEST_BODY_BYTES = 256 * 1024
@@ -224,6 +240,15 @@ ROLE_SCOPES: dict[str, frozenset[str]] = {
             "knowledge:write",
         }
     ),
+    "mobile_operator": frozenset(
+        {
+            "tasks:execute",
+            "tasks:read",
+            "knowledge:read",
+            "skills:read",
+            "memory:read",
+        }
+    ),
     "viewer": frozenset({"skills:read", "knowledge:read", "tasks:read", "agents:read", "memory:read"}),
 }
 
@@ -392,6 +417,15 @@ _SUPPORTED_CHALLENGE_ACTIONS = frozenset(
         "skill_builder_update",
         "skill_builder_delete",
         "model_gguf_delete",
+        "local_api_toggle",
+        "local_api_key_create",
+        "local_api_key_revoke",
+        "mcp_server_add",
+        "mcp_server_update",
+        "mcp_server_delete",
+        "remote_access_enable",
+        "remote_access_disable",
+        "voice_model_download",
     }
 )
 
